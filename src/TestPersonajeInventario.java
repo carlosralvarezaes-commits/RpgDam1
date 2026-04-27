@@ -1,6 +1,6 @@
 public class TestPersonajeInventario {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws ObjetoNoDisponibleException{
         System.out.println("=== TEST INVENTARIO ===");
 
         Personaje p = new Personaje("Luffy", 120, 25, 8);
@@ -22,7 +22,12 @@ public class TestPersonajeInventario {
         System.out.println("Inventario después de añadir objetos:");
         p.mostrarInventario();
 
-        p.usarObjeto("Carne");
+        try{
+
+            p.usarObjeto("Carne");
+        }catch (ObjetoNoDisponibleException onde){
+            System.out.println("este objeto no esta en el inventario");
+        }
 
         boolean test4 = !p.tieneObjeto("Carne");
 

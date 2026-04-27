@@ -8,7 +8,12 @@ public class TestPersonajeDescanso {
         System.out.println("Estado inicial:");
         p.mostrarEstado();
 
-        p.descansar();
+        try{
+
+            p.descansar();
+        }catch (VidaMaxException vme){
+            System.out.println("la vida esta al maximo no es necesario descansar");
+        }
 
         System.out.println("Estado tras descansar:");
         p.mostrarEstado();

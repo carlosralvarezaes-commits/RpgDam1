@@ -12,6 +12,8 @@ public class Personaje {
     private int nivel;
     private int experiencia;
 
+
+
     // Podríamos declararlos como Set y Map, pero hasta que veamos interfaces no lo haremos
     private HashSet<String> habilidades;
     private HashMap<String, Integer> inventario;
@@ -39,27 +41,57 @@ public class Personaje {
     // =========================
     // MÉTODOS BÁSICOS
     // =========================
-
-    public void mostrarEstado() {
-        // TODO semana 3:
-        // mostrar todos los datos principales del personaje
+    public int getAtaque (){
+        return ataque;
     }
 
-    public void descansar() {
+    public void mostrarEstado() {
+        System.out.println("Nombre: "+nombre+" || Vida: "+vida+" || Nivel: "+nivel+"| Experiencia: "+experiencia);
+        System.out.println("Ataque: "+ataque+" || Defensa: "+defensa);
+
+    }
+
+    public void descansar() throws VidaMaxException{
         // TODO semana 3:
         // si la vida ya está al máximo, lanzar excepción
         // si no, recuperar vida
+
+        if (vida<vidaMax){
+            vida=vidaMax;
+        }else {
+            throw new VidaMaxException();
+
+        }
+
     }
 
     public void ganarExperiencia(int cantidad) {
         // TODO semana 3:
         // sumar experiencia
+        experiencia+=cantidad;
     }
 
-    public void atacar(Enemigo enemigo)  {
+    public void atacar(Enemigo enemigo)throws PersonajeMuertoException{
         // TODO semana 3:
         // si el personaje no puede atacar por estar muerto, lanzar excepción "PersonajeMuertoException"
         // si no, dañar al enemigo
+        enemigo.recibirDanio(ataque);
+
+
+
+        if (vida>0){
+            System.out.println(nombre+" a Muerto ");
+
+            try{
+                atacar(enemigo);
+            }catch (PersonajeMuertoException pme){
+                System.out.println(nombre+" ya ha Muerto, No puede realizar Ningun Ataque");
+
+            }
+
+        }
+
+
     }
 
     // =========================
@@ -137,11 +169,22 @@ public class Personaje {
         return inventario.containsKey(objeto);
     }
 
-    public void usarObjeto(String objeto) {
+    public void usarObjeto(String objeto) throws ObjetoNoDisponibleException {
         // TODO semana 3:
         // si no existe el objeto, lanzar excepción ObjetoNoDisponibleException
         // si su cantidad es 0 o menor, lanzar excepción ObjetoNoDisponibleException y eliminarlo
         // si se puede usar, restar 1
         // si queda a 0, eliminarlo del inventario
+        if (inventario.containsKey(objeto)) {
+            inventario.put(objeto, inventario.get(objeto) - 1);
+            if (inventario.get(objeto) <= 0) {
+                inventario.remove(objeto);
+            }
+        }else{
+            if(!inventario.containsKey(objeto)) {
+                throw new ObjetoNoDisponibleException();
+            }
+        }
+
     }
 }

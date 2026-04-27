@@ -39,7 +39,7 @@ public class Juego {
         this.enemigos = new ArrayList<Enemigo>();
     }
 
-    public void iniciar() {
+    public void iniciar() throws VidaMaxException,PersonajeMuertoException{
         int opcion;
 
         do {
@@ -98,7 +98,7 @@ public class Juego {
         System.out.print("Elige opción: ");
     }
 
-    private void buscarEnemigo() {
+    private void buscarEnemigo() throws PersonajeMuertoException {
 
         // Para crear un enemigo aleatorio, vamos a usar 2 arrays de nombre y alias (constantes) para generar nombres aleatorios
         // Además, vamos a usar límites superiores e inferiores para el ataque y la vida, para que también sean aleatorios..
@@ -116,6 +116,8 @@ public class Juego {
 
         // TODO semana 3:
         // llamar a un combate sencillo contra el enemigo
+        jugador.atacar(enemigo);
+
     }
 
     private void mostrarEnemigosEncontrados() {

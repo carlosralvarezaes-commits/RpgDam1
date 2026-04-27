@@ -10,15 +10,21 @@ public class TestPersonajeUsarObjeto {
         System.out.println("Inventario inicial:");
         p.mostrarInventario();
 
-        p.usarObjeto("Pocion");
+        try {
+            p.usarObjeto("Pocion");
+        }catch (ObjetoNoDisponibleException onde){
+            System.out.println("Este objeto no esta en el inventario");
+        }
 
         System.out.println("Inventario tras usar una poción:");
         p.mostrarInventario();
 
         boolean test1 = p.tieneObjeto("Pocion");
-
-        p.usarObjeto("Pocion");
-
+        try {
+            p.usarObjeto("Pocion");
+        }catch (ObjetoNoDisponibleException onde){
+            System.out.println("Este objeto no esta en el inventario");
+        }
         boolean test2 = !p.tieneObjeto("Pocion");
 
         if (test1 && test2) {
